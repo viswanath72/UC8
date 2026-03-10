@@ -1,0 +1,69 @@
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * OOPSBannerApp
+ * Displays "OOPS" banner using HashMap for pattern storage (UC8)
+ * @author YourName
+ * @version 8.0
+ */
+public class OOPSBannerApp {
+
+    
+    private static final Map<Character, String[]> patternMap = new HashMap<>();
+
+    
+    static {
+        patternMap.put('O', new String[]{
+                " ** ",
+                "*  *",
+                "*  *",
+                "*  *",
+                "*  *",
+                "*  *",
+                " ** "
+        });
+
+        patternMap.put('P', new String[]{
+                "*** ",
+                "*  *",
+                "*  *",
+                "*** ",
+                "*   ",
+                "*   ",
+                "*   "
+        });
+
+        patternMap.put('S', new String[]{
+                " ***",
+                "*   ",
+                "*   ",
+                " ** ",
+                "   *",
+                "   *",
+                "*** "
+        });
+    }
+
+    public static void main(String[] args) {
+
+        String word = "OOPS";
+
+       
+        for (int row = 0; row < 7; row++) {
+
+            StringBuilder line = new StringBuilder();
+
+            for (char ch : word.toCharArray()) {
+
+                String[] pattern = patternMap.get(Character.toUpperCase(ch));
+
+                if (pattern != null) {
+                    line.append(pattern[row]).append("  ");
+                }
+            }
+
+            System.out.println(line);
+        }
+    }
+}
